@@ -3,7 +3,7 @@
 ## Eccezione allo stack comune
 Lo stack standard non prevede il service worker. Spando deve funzionare senza rete (apertura dell'app, calendario,
 stima, aggiunta e rimozione di giorni), quindi ha un'eccezione, con lo stesso schema di spesucce-fe:
-- service worker generato nella build (`build/serviceWorker.ts`, `build/service-worker.js`) con la cache dell'app;
+- service worker generato nella build (`spando-fe/build/serviceWorker.ts`, `spando-fe/build/service-worker.js`) con la cache dell'app;
 - dati e coda in localStorage, per utente (`spando.offline.<sub>.*`);
 - modalità offline dell'ultimo utente che ha fatto l'accesso (i token restano in memoria e offline non si rinnovano).
 

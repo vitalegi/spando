@@ -1,13 +1,18 @@
-name: Check image
+name: Check images
 
-# Sulle PR che toccano il Dockerfile o la pipeline: costruisce l'immagine senza pubblicarla.
+# Sulle PR che toccano i Dockerfile o la pipeline: costruisce le immagini senza pubblicarle.
 # Cosi' un Dockerfile rotto lo si vede nella PR e non il giorno della release.
 
 on:
   pull_request:
+    branches: [main]
     paths:
-      - 'docker/**'
-      - 'pom.xml'
+      - 'spando-be/docker/**'
+      - 'spando-be/pom.xml'
+      - 'spando-be/scripts/mvn-retry.sh'
+      - 'spando-fe/docker/**'
+      - 'spando-fe/package.json'
+      - 'spando-fe/pnpm-lock.yaml'
       - '.github/workflows/build-images-check.yml'
 
 permissions:
@@ -19,9 +24,16 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  image:
+  image-be:
     uses: vitalegi/platform-3-workflows/.github/workflows/build-image.yml@main
     with:
       image: spando-be
-      context: .
+      context: spando-be
+      dockerfile: docker/Dockerfile
+
+  image-fe:
+    uses: vitalegi/platform-3-workflows/.github/workflows/build-image.yml@main
+    with:
+      image: spando-fe
+      context: spando-fe
       dockerfile: docker/Dockerfile

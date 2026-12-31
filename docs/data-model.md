@@ -1,6 +1,6 @@
 # Modello dati
 
-Migrazioni Flyway in `src/main/resources/db/migration` (`V<x.y.z>__descrizione.sql`).
+Migrazioni Flyway in `spando-be/src/main/resources/db/migration` (`V<x.y.z>__descrizione.sql`).
 
 ## `app_user`
 Utente applicativo, creato al primo accesso a partire dal `sub` del token Cognito.

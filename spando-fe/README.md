@@ -8,4 +8,4 @@ Dettagli nel README di `vitalegi/vue-kit`.
 
 ## Sviluppo
 
-Vedi [`CLAUDE.md`](CLAUDE.md) per i comandi e [`docs/`](docs/README.md) per rotte, store e flusso offline.
+Vedi [`CLAUDE.md`](../CLAUDE.md) per i comandi e [`docs/`](../docs/README.md) per rotte, store e flusso offline.

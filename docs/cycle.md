@@ -1,6 +1,6 @@
 # Logica del ciclo e stima
 
-Il backend conserva solo i giorni registrati (date, senza ora). Il resto si calcola in `src/cycle/`, in funzioni pure,
+Il backend conserva solo i giorni registrati (date, senza ora). Il resto si calcola in `spando-fe/src/cycle/`, in funzioni pure,
 con la stessa formula della v1 (`cosucce`).
 
 - **Periodi** (`groupPeriods`): giorni ordinati, senza doppioni, con i consecutivi uniti in `{from, to}`.
