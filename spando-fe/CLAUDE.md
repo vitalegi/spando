@@ -11,7 +11,7 @@ La generalizzazione in "misure" (epic #1 del backend) è la **fase 2**; il lavor
 Stack standard del frontend in `vitalegi/platform-3` (`docs/frontend-stack.md`): sintesi operativa.
 - Vue 3 `<script setup>` + TypeScript strict, Vite, pnpm, Pinia, Vue Router
 - Nuxt UI v4 (modalità Vue) + Tailwind v4, icone Lucide incluse nella build (`i-lucide-*`)
-- `@vitalegi/api-client` e `@vitalegi/auth-cognito` da GitHub Packages (token: vedi README)
+- `@vitalegi/api-client` e `@vitalegi/auth-cognito` da npmjs.com (registry pubblico, nessun token)
 - Vitest + test-utils + jsdom; ESLint + oxlint + Prettier + vue-tsc
 - Codice per funzionalità: `cycle/` (logica pura), `stores/`, `api/`, `offline/`, `views/`, `components/`
 

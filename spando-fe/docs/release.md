@@ -6,5 +6,4 @@ costruisce l'immagine (nginx unprivileged, statici della build) e la pubblica su
 nginx lo riceve a runtime (`APP_DOMAIN`, template in `docker/nginx.conf.template`, CSP su una sola riga).
 Dettagli dell'infrastruttura: repository privato `platform-3`.
 
-Il token di GitHub Packages per installare i pacchetti `@vitalegi/*` entra nella build come secret BuildKit
-(`github_packages_token`), mai come argomento.
+I pacchetti `@vitalegi/*` si installano da npmjs.com: la build non ha bisogno di token né di secret.
