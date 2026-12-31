@@ -1,9 +1,9 @@
-# spando-be
+# spando
 
-Backend di Spando, webapp (PWA) per tracciare e stimare il ciclo mestruale. Frontend: [`spando-fe`](https://github.com/vitalegi/spando-fe).
+Spando: webapp (PWA) per tracciare e stimare il ciclo mestruale. Un solo repository con due moduli:
 
-Il backend conserva i giorni registrati di ogni utente e riceve le modifiche fatte offline; la stima delle prossime
-occorrenze si calcola nel frontend, così funziona anche senza rete.
+- [`spando-be/`](spando-be): backend (Quarkus), conserva i giorni registrati di ogni utente e riceve le modifiche fatte offline;
+- [`spando-fe/`](spando-fe): frontend (Vue, PWA), calcola la stima delle prossime occorrenze, così funziona anche senza rete.
 
 - Documentazione: [`docs/`](docs/README.md)
 - Stack e convenzioni comuni: `vitalegi/platform-3`

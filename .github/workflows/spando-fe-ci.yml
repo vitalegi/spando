@@ -1,0 +1,52 @@
+name: CI spando-fe
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'spando-fe/**'
+      - '.github/workflows/spando-fe-ci.yml'
+  pull_request:
+    # solo le PR verso main (le altre non consumano minuti)
+    branches: [main]
+    paths:
+      - 'spando-fe/**'
+      - '.github/workflows/spando-fe-ci.yml'
+
+  # richiamata dalla release (release.yml)
+  workflow_call:
+
+permissions:
+  contents: read
+
+# un nuovo push su una PR annulla la run precedente
+concurrency:
+  group: spando-fe-ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    working-directory: spando-fe
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: spando-fe/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm exec oxlint . && pnpm exec eslint .
+      - name: Formattazione
+        run: pnpm exec prettier --check --experimental-cli src/
+      - name: Test
+        run: pnpm exec vitest run
+      - name: Build (con type-check)
+        run: pnpm build
