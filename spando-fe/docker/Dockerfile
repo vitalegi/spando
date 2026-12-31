@@ -8,10 +8,10 @@
 #    compila all'avvio con APP_DOMAIN, e il login legge dominio e client Cognito da /api/auth/config (servizio auth).
 
 # --- STAGE 1: build ---
-FROM --platform=$BUILDPLATFORM node:22-alpine AS build
+FROM --platform=$BUILDPLATFORM node:26-alpine AS build
 
 # Stessa versione di pnpm della CI (campo packageManager di package.json, letto da pnpm/action-setup)
-RUN npm install -g pnpm@10.34.10
+RUN npm install -g pnpm@12.31.0
 
 WORKDIR /app
 
