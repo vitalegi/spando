@@ -14,9 +14,19 @@
 | Nessun token o token non valido | `401` |
 | Richiesta non valida (date, tipo, dimensione) | `400` |
 
-**Da verificare** (fase 6 del piano di allineamento di platform-3): il rifiuto di un token con `client_id` diverso su
-un provider OIDC reale. I test controllano che il claim richiesto derivi da `quarkus.oidc.client-id`.
+## Chiavi pubbliche dal servizio auth
 
+Il backend non contatta Cognito: le chiavi (JWKS) con cui valida i token arrivano dal servizio `auth` sulla rete interna
+(`GET /internal/jwks/spando`, URL completo in `QUARKUS_OIDC_JWKS_PATH`). `QUARKUS_OIDC_AUTH_SERVER_URL` resta l'URL del
+pool, cioè l'issuer che il token deve avere, ma non viene chiamato (`discovery-enabled=false`). In sviluppo (`%dev`) si
+usa il provider, senza `auth`.
+
+- `auth` spento all'avvio del backend: le richieste con un token rispondono `500` finché non torna, poi riprendono da sole.
+- `auth` spento dopo: i token continuano a essere validati con le chiavi già note.
+- `QUARKUS_OIDC_JWKS_PATH` va impostata **prima** di installare una versione che la richiede.
+
+`AuthKeysTest` lo prova con token firmati, e verifica che siano rifiutati quelli di un'altra app, di un altro issuer, di
+tipo `id` o con una firma falsa.
 
 ## Verifica del nome dell'host (chiamate in uscita)
 
