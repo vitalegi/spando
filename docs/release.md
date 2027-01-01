@@ -62,7 +62,8 @@ Il push del tag avvia il workflow Release.
 ## Configurazione di GitHub
 - I pacchetti `spando-be` e `spando-fe` (creati dal primo push) devono consentire l'accesso alle Actions del repository
   `spando`: Packages > `spando-be` (e `spando-fe`) > Package settings > *Manage Actions access* > aggiungere `spando` con
-  ruolo *Write*.
+  ruolo *Admin*:
+  con *Write* si pubblica, ma `cleanup-images.yml` non può cancellare le versioni vecchie (`404 Package not found`).
 
 ## Deploy
 Stack di produzione, `release.sh` e rilascio automatico sono in `vitalegi/platform-3` (privato): qui non si
